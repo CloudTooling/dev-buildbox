@@ -1,33 +1,27 @@
 
-## [1.13.1](https://github.com/ContinuousSecurityTooling/keycloak-auditor/compare/v1.13.0...v1.13.1) (2026-11-14)
+## [1.13.2](https://github.com/ContinuousSecurityTooling/keycloak-auditor/compare/v1.13.1...v1.13.2) (2026-11-30)
 
 ### Dependency Updates
 
-* **deps:** Update eclipse-temurin docker tag to v21.0.13_9-jdk ([de86290](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/de86290235479ddec456ade2c935648b21a051e2))
+* **deps:** Update gitlab/glab docker tag to v1.131.0 ([6c1c082](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/6c1c0822847fc7cebc6c844137ae4f4849386add))
 
-* **deps:** Update eclipse-temurin docker tag to v25.0.5_8-jdk ([4fc8384](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/4fc83846c7c7f5ec3ecb3e9789b9a68606444ce2))
+* **deps:** Update cloudtooling/dev-buildbox-base docker tag to v0.1.59 ([677ac39](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/677ac39f32f6041927abaac51598f88303cac3ac))
 
-* **deps:** Update bats-core/bats-action action to v4.1.0 ([88af362](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/88af3624f6eb6147d99707bf681c5e2cba67ca07))
+* **deps:** Update eclipse-temurin docker tag to v17.0.21.1_2-jdk ([e7e8584](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/e7e8584a2450532c0241bcc51287a03c1d756045))
 
-* **deps:** Update gitlab/glab docker tag to v1.127.0 ([3202aad](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/3202aad10dfda947e331e5d6ff52cdd6961d09fa))
+* **deps:** Update eclipse-temurin docker tag to v25.0.5.1_2-jdk ([f2a8887](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/f2a88879e6cf9566438dc28ff80f9db00497a3da))
 
-* **deps:** Update gitlab/glab docker tag to v1.128.0 ([422e877](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/422e877f495a586adb7f8d547fdebb8750a6b925))
+* **deps:** Update ghcr.io/helmfile/helmfile docker tag to v1.8.5 ([44c71cf](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/44c71cf22d26d471bedca48695764ce1a046bbf1))
 
-* **deps:** Update eclipse-temurin docker tag to v17.0.21_9-jdk ([243b0df](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/243b0df04e9150a9facc32680c167c0376a826c4))
+* **deps:** Update gitlab/glab docker tag to v1.132.0 ([17a8f13](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/17a8f13e3c036ccfa8dbfd09171df4d477fd46bc))
 
-* **deps:** Update cloudtooling/dev-buildbox-base docker tag to v0.1.57 ([1831ebb](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/1831ebb7b566015c251ce0c3b85e25da24ea9575))
+* **deps:** Update gitlab/glab docker tag to v1.133.0 ([52f5d4e](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/52f5d4e4bd995c157e5a094ce775df6be9ccf5d1))
 
-* **deps:** Update dependency nvm-sh/nvm to v0.41.0 ([6f8743a](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/6f8743a05c06f2f20e414eeddf70d439a59f66bb))
+* **deps:** Update cloudtooling/dev-buildbox-base docker tag to v0.1.60 ([51bc9f3](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/51bc9f35e30a68c6092a8047e21ff0c5a3ea3e77))
 
-* **deps:** Update ghcr.io/helmfile/helmfile docker tag to v1.8.3 ([95a4972](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/95a4972ab6f0ffac8c9f52a4f9dcad859a673e21))
+* **deps:** Update dependency kubernetes/kubernetes to v1.37.3 ([06ad0e9](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/06ad0e9395d7b173223ab0ca4ad8b6ada6e87aa5))
 
-* **deps:** Update gitlab/glab docker tag to v1.130.0 ([e623e86](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/e623e866083d9c0a926857608e0a56b90e76dd9c))
-
-* **deps:** Update cloudtooling/dev-buildbox-base docker tag to v0.1.58 ([70f3b95](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/70f3b9549a41bf16a3f9954279b2976122b383da))
-
-* **deps:** Update node.js to v26.13.1 ([4cd75d8](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/4cd75d8cb2c80757dc21e1b70bf7e0cc501aab3b))
-
-* **deps:** Update ghcr.io/helmfile/helmfile docker tag to v1.8.4 ([cc533a4](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/cc533a44dcf0dd48a17a6123bbcea17f2072e6db))
+* **deps:** Update ghcr.io/helmfile/helmfile docker tag to v1.8.6 ([07a39a8](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/07a39a8ce387193689076dd042de150570e0ed1e))
 
 
 
