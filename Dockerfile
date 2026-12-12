@@ -38,7 +38,7 @@ ARG MAVEN_OWASP_DEPENDENCY_CHECK_PLUGIN_VERSION="13.0.0"
 ARG GCR_TOOLS_VERSION="0.22.1"
 
 # renovate: datasource=github-tags depName=kubernetes/kubernetes extractVersion=^v(?<version>.*)$
-ARG KUBECTL_VERSION="1.37.3"
+ARG KUBECTL_VERSION="1.37.4"
 
 # renovate: datasource=docker depName=node
 ARG NODE_MAJOR_VERSION="26.13.1"
