@@ -27,7 +27,7 @@ ARG YQ_VERSION=4.40.4
 ARG YAMLLINT_VERSION=1.38.0
 
 # renovate: datasource=github-tags depName=koalaman/shellcheck extractVersion=^v(?<version>.*)$
-ARG SHELLCHECK_VERSION="0.11.0"
+ARG SHELLCHECK_VERSION="0.12.0"
 
 # Base tools
 RUN apt-get update -y && \
