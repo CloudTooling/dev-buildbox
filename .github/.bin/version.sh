@@ -64,6 +64,9 @@ increment_patch_version() {
 if [[ "$version" == "X.Y.Z" || "$version" == "" ]]; then
   version=$(jq ".version" $configFile -r)
   newVersion=$(increment_patch_version $version)
+else
+  # custom version given, use it as is
+  newVersion=$version
 fi
 
 echo "Starting Base Docker release finish for ${newVersion}"
