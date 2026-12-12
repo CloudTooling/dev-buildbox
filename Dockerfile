@@ -18,7 +18,7 @@ RUN rm -rf /opt/java/openjdk/jmods
 FROM jdk25-full AS jdk25
 RUN rm -rf /opt/java/openjdk/jmods
 
-FROM cloudtooling/dev-buildbox-base:0.1.60
+FROM cloudtooling/dev-buildbox-base:0.1.62
 
 ARG BUILD_DATE
 ARG IMAGE_VERSION
