@@ -1,6 +1,10 @@
 name: Create release
 run-name: ${{ inputs.releaseversion }}
 on:
+  schedule:
+    # Weekly on Monday: patch release (non-draft) if there are new commits,
+    # e.g. Renovate base image updates.
+    - cron: '0 4 * * 1'
   workflow_dispatch:
     inputs:
       releaseversion:
