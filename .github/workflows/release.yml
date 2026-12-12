@@ -1,80 +1,40 @@
 name: Create release
-run-name: ${{ inputs.releaseversion }}
+run-name: Release ${{ inputs.release_type == 'custom' && inputs.custom_version || inputs.release_type || 'patch' }}
 on:
   schedule:
-    # Weekly on Monday: patch release (non-draft) if there are new commits,
-    # e.g. Renovate base image updates.
+    # Weekly on Monday: patch release (published, non-draft),
+    # e.g. for Renovate base image updates.
     - cron: '0 4 * * 1'
   workflow_dispatch:
     inputs:
-      releaseversion:
-        description: 'Release version'
-        required: true
+      release_type:
+        description: 'Type of release to build'
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+          - custom
+        default: patch
+      custom_version:
+        description: "Version to release (only used when release type is 'custom', e.g. 1.2.3)"
         type: string
-        default: 'X.Y.Z'
+        default: ''
 
 jobs:
   release:
     name: Release
-    runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       packages: write
       attestations: write
       id-token: write
-    steps:
-      - uses: actions/create-github-app-token@v3
-        id: app-token
-        with:
-          app-id: ${{ vars.CI_APP_ID }}
-          private-key: ${{ secrets.CI_PRIVATE_KEY }}
-
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-          token: ${{ steps.app-token.outputs.token }}
-          ref: ${{ github.head_ref }}
-
-      - name: Get GitHub App User ID
-        id: get-user-id
-        run: echo "user-id=$(gh api "/users/${{ steps.app-token.outputs.app-slug }}[bot]" --jq .id)" >> "$GITHUB_OUTPUT"
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-
-      - name: Configure Git author
-        run: |
-          git config --global user.name '${{ steps.app-token.outputs.app-slug }}[bot]'
-          git config --global user.email '${{ steps.get-user-id.outputs.user-id }}+${{ steps.app-token.outputs.app-slug }}[bot]@users.noreply.github.com>'
-
-      - name: Generate Changelog
-        uses: orhun/git-cliff-action@v4
-        with:
-          config: cliff.toml
-          args: --tag v${{ inputs.releaseversion }} --prepend CHANGELOG.md --unreleased
-        env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-      - name: Commit Changelog
-        run: |
-          git add CHANGELOG.md
-          git diff --staged --quiet || git commit -m "chore(release): update changelog for v${{ inputs.releaseversion }}"
-
-      - name: Push changes
-        run: |
-          RELEASE_VERSION="${{ github.event.inputs.releaseversion }}"
-          echo "{\"version\":\"${RELEASE_VERSION}\"}" | jq > config.json
-          git add .
-          git commit -m "Release ${RELEASE_VERSION}"
-          git tag v${{ github.event.inputs.releaseversion }}
-          git push --tags
-          git push || true
-
-      - name: Create Release on GH
-        id: tag-and-release
-        uses: avakar/tag-and-release@v1.0.0
-        with:
-          draft: true
-          release_name: ${{ github.event.inputs.releaseversion }}
-          tag_name: v${{ github.event.inputs.releaseversion }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    uses: m13tLabs/gh-actions-templates/.github/workflows/docker-release.yml@develop
+    with:
+      images: '["docker.io/cloudtooling/dev-buildbox"]'
+      client_id: ${{ vars.CI_CLIENT_ID }}
+      release_type: ${{ inputs.release_type || 'patch' }}
+      custom_version: ${{ inputs.custom_version || '' }}
+      dockerhub: true
+      draft_release: ${{ github.event_name != 'schedule' }}
+    secrets: inherit
