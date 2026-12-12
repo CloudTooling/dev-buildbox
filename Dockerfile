@@ -1,14 +1,23 @@
 # renovate: datasource=docker depName=eclipse-temurin allowedVersions=<18.0.0
 ARG JDK17_VERSION=17.0.21.1_2-jdk
 
-FROM eclipse-temurin:$JDK17_VERSION AS jdk17
-FROM eclipse-temurin:21.0.13_9-jdk AS jdk21
+FROM eclipse-temurin:$JDK17_VERSION AS jdk17-full
+FROM eclipse-temurin:21.0.13_9-jdk AS jdk21-full
 FROM bats/bats:1.14.0 AS bats-cli
-FROM eclipse-temurin:25.0.5.1_2-jdk AS jdk25
+FROM eclipse-temurin:25.0.5.1_2-jdk AS jdk25-full
 FROM ghcr.io/helmfile/helmfile:v1.8.6 AS helmfile
 FROM gitlab/glab:v1.133.0 AS glab-cli
 FROM m13t/glab-docs:1.2.0 AS glab-docs
 FROM jnorwood/helm-docs:v1.14.2 AS helm-docs
+
+# Strip jmods (only needed for jlink) to slim down the JDKs
+FROM jdk17-full AS jdk17
+RUN rm -rf /opt/java/openjdk/jmods
+FROM jdk21-full AS jdk21
+RUN rm -rf /opt/java/openjdk/jmods
+FROM jdk25-full AS jdk25
+RUN rm -rf /opt/java/openjdk/jmods
+
 FROM cloudtooling/dev-buildbox-base:0.1.60
 
 ARG BUILD_DATE
@@ -30,9 +39,14 @@ ENV JAVA_17_HOME="/opt/java/openjdk17"
 ENV JAVA_21_HOME="/opt/java/openjdk21"
 ENV JAVA_25_HOME="/opt/java/openjdk25"
 ENV JAVA_HOME="$JAVA_17_HOME"
+ENV PATH="${JAVA_17_HOME}/bin:${PATH}"
+ENV MAVEN_HOME="/opt/maven"
 
 # renovate: datasource=maven depName=org.owasp:dependency-check-maven versioning=maven
 ARG MAVEN_OWASP_DEPENDENCY_CHECK_PLUGIN_VERSION="13.0.0"
+
+# renovate: datasource=maven depName=org.apache.maven:apache-maven versioning=maven
+ARG MAVEN_VERSION="3.9.16"
 
 # renovate: datasource=github-tags depName=google/go-containerregistry extractVersion=^v(?<version>.*)$
 ARG GCR_TOOLS_VERSION="0.22.1"
@@ -50,25 +64,24 @@ ARG NVM_VERSION="0.41.0"
 ARG GIT_CLIFF_VERSION="2.14.2"
 
 # Add JDK 17
-RUN mkdir -p $JAVA_17_HOME
 COPY --from=jdk17 /opt/java/openjdk $JAVA_17_HOME
 
 # Add JDK 21
-RUN mkdir -p $JAVA_21_HOME
 COPY --from=jdk21 /opt/java/openjdk $JAVA_21_HOME
 
 # Add JDK 25
-RUN mkdir -p $JAVA_25_HOME
 COPY --from=jdk25 /opt/java/openjdk $JAVA_25_HOME
 
 # Create a script file sourced by both interactive and non-interactive bash shells
 ENV BASH_ENV=/root/.bash_env
-RUN touch "${BASH_ENV}"
-RUN echo '. "${BASH_ENV}"' >> ~/.bashrc
+RUN touch "${BASH_ENV}" && echo '. "${BASH_ENV}"' >> ~/.bashrc
 
 # Base tools
 RUN apt-get update -y &&\
-  apt-get install -y wget zip ruby-full git git-secret gnupg dos2unix curl maven && gem install bundler-audit &&\
+  apt-get upgrade -y &&\
+  apt-get install -y wget zip ruby git git-secret gnupg dos2unix curl pandoc && gem install --no-document bundler-audit &&\
+  # Maven (not from apt, which would pull in an additional JRE)
+  curl -sL "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.tar.gz" | tar -xz -C /opt && mv "/opt/apache-maven-${MAVEN_VERSION}" "${MAVEN_HOME}" && ln -s "${MAVEN_HOME}/bin/mvn" /usr/local/bin/mvn &&\
   # Install Go Containerregistry Tool, e.g. cran
   curl -sL "https://github.com/google/go-containerregistry/releases/download/v${GCR_TOOLS_VERSION}/go-containerregistry_Linux_x86_64.tar.gz" > go-containerregistry.tar.gz &&\
   tar -zxvf go-containerregistry.tar.gz -C /usr/local/bin/ crane && chmod +x /usr/local/bin/crane && rm go-containerregistry.tar.gz &&\
@@ -81,25 +94,19 @@ RUN apt-get update -y &&\
   helm plugin install https://github.com/hypnoglow/helm-s3 --verify=false &&\
   helm plugin install https://github.com/aslafy-z/helm-git --verify=false &&\
   helm plugin install https://github.com/helm-unittest/helm-unittest.git --verify=false &&\
-  # Adding Maven
-  apt install -y maven &&\
   # install ansible
-  python3 -m pip install ansible molecule docker &&\
+  python3 -m pip install --no-cache-dir ansible molecule docker &&\
   # Ansible documentation tooling
-  python3 -m pip install ansible-docsmith ansible-argument-spec-generator &&\
+  python3 -m pip install --no-cache-dir ansible-docsmith ansible-argument-spec-generator &&\
   # git cliff for changelog generation
   curl -LO "https://github.com/orhun/git-cliff/releases/download/v${GIT_CLIFF_VERSION}/git-cliff-${GIT_CLIFF_VERSION}-x86_64-unknown-linux-gnu.tar.gz" &&\
   tar -zxvf "git-cliff-${GIT_CLIFF_VERSION}-x86_64-unknown-linux-gnu.tar.gz" -C /usr/local/bin/ --strip-components=1 "git-cliff-${GIT_CLIFF_VERSION}/git-cliff" &&\
   rm "git-cliff-${GIT_CLIFF_VERSION}-x86_64-unknown-linux-gnu.tar.gz" &&\
   # clean up to slim image
-  apt-get clean autoclean && apt-get autoremove --yes && rm -rf /var/lib/{apt,dpkg,cache,log}/
+  apt-get clean autoclean && apt-get autoremove --yes && rm -rf /var/lib/apt/lists/* /root/.cache
 
 # Adding doc generation tools
 COPY --from=helm-docs /usr/bin/helm-docs /usr/local/bin/helm-docs
-RUN apt-get update -y &&\
-  apt-get install -y pandoc &&\
-  # clean up to slim image
-  apt-get clean autoclean && apt-get autoremove --yes && rm -rf /var/lib/{apt,dpkg,cache,log}/
 
 # Add NodeJS & nvm
 RUN cd ~ &&\
@@ -114,7 +121,7 @@ RUN cd ~ &&\
   # e.g. when GitLab CI overrides the image ENTRYPOINT to run job scripts
   ln -sf "$NVM_DIR/versions/node/$(nvm version ${NODE_MAJOR_VERSION})"/bin/* /usr/local/bin/ &&\
   # clean up to slim image
-  apt-get clean autoclean && apt-get autoremove --yes && rm -rf /var/lib/{apt,dpkg,cache,log}/
+  npm cache clean --force && nvm cache clear && rm -rf /root/.npm /root/.cache
 
 # Add custom entrypoint
 ADD --chown=root:root src/docker/entrypoint.sh /usr/local/bin/
@@ -132,10 +139,3 @@ COPY --from=helmfile /usr/local/bin/helmfile /usr/local/bin/helmfile
 COPY --from=bats-cli /usr/local/bin/bats /usr/local/bin/bats
 COPY --from=bats-cli /opt/bats/libexec/bats-core /usr/local/libexec/bats-core
 COPY --from=bats-cli /opt/bats/lib/bats-core /usr/local/lib/bats-core
-
-# update
-RUN apt-get update -y &&\
-  # upgrade
-  apt-get upgrade -y && \
-  # clean up to slim image
-  apt-get clean autoclean && apt-get autoremove --yes && rm -rf /var/lib/{apt,dpkg,cache,log}/
