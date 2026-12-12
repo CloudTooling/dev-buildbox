@@ -68,7 +68,7 @@ RUN echo '. "${BASH_ENV}"' >> ~/.bashrc
 
 # Base tools
 RUN apt-get update -y &&\
-  apt-get install -y wget zip ruby-full git dos2unix curl maven && gem install bundler-audit &&\
+  apt-get install -y wget zip ruby-full git git-secret gnupg dos2unix curl maven && gem install bundler-audit &&\
   # Install Go Containerregistry Tool, e.g. cran
   curl -sL "https://github.com/google/go-containerregistry/releases/download/v${GCR_TOOLS_VERSION}/go-containerregistry_Linux_x86_64.tar.gz" > go-containerregistry.tar.gz &&\
   tar -zxvf go-containerregistry.tar.gz -C /usr/local/bin/ crane && chmod +x /usr/local/bin/crane && rm go-containerregistry.tar.gz &&\

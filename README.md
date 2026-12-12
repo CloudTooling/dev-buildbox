@@ -11,7 +11,7 @@ Tools installed:
   * JDK 17, 21 & 25 (Default JDK 17)
   * Maven
 * NodeJS, NVM, yarn, npm
-* git
+* git, [git-secret](https://git-secret.io/)
 * [glab CLI](https://docs.gitlab.com/cli/)
 * [Glab Docs CLI](https://github.com/m13tLabs/glab-docs)
 * changelog-cli & git cliff

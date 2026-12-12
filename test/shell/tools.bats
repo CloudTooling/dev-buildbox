@@ -72,3 +72,7 @@
   run "$JAVA_HOME/bin/java" -version
   [ "$status" -eq 0 ]
 }
+@test "should load git-secret" {
+  run git secret --version
+  [ "$status" -eq 0 ]
+}
