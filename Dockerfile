@@ -46,7 +46,7 @@ ENV MAVEN_HOME="/opt/maven"
 ARG MAVEN_OWASP_DEPENDENCY_CHECK_PLUGIN_VERSION="13.0.0"
 
 # renovate: datasource=maven depName=org.apache.maven:apache-maven versioning=maven
-ARG MAVEN_VERSION="3.9.16"
+ARG MAVEN_VERSION="3.10.3"
 
 # renovate: datasource=github-tags depName=google/go-containerregistry extractVersion=^v(?<version>.*)$
 ARG GCR_TOOLS_VERSION="0.22.1"
