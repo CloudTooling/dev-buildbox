@@ -8,7 +8,7 @@ FROM eclipse-temurin:25.0.5.1_2-jdk AS jdk25-full
 FROM ghcr.io/helmfile/helmfile:v1.9.0 AS helmfile
 FROM gitlab/glab:v1.133.0 AS glab-cli
 FROM m13t/glab-docs:1.2.1 AS glab-docs
-FROM jnorwood/helm-docs:v1.14.2 AS helm-docs
+FROM jnorwood/helm-docs:v1.15.1 AS helm-docs
 
 # Strip jmods (only needed for jlink) to slim down the JDKs
 FROM jdk17-full AS jdk17
