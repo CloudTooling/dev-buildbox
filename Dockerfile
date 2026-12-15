@@ -43,7 +43,7 @@ ENV PATH="${JAVA_17_HOME}/bin:${PATH}"
 ENV MAVEN_HOME="/opt/maven"
 
 # renovate: datasource=maven depName=org.owasp:dependency-check-maven versioning=maven
-ARG MAVEN_OWASP_DEPENDENCY_CHECK_PLUGIN_VERSION="13.0.0"
+ARG MAVEN_OWASP_DEPENDENCY_CHECK_PLUGIN_VERSION="13.1.0"
 
 # renovate: datasource=maven depName=org.apache.maven:apache-maven versioning=maven
 ARG MAVEN_VERSION="3.10.3"
