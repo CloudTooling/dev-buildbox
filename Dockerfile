@@ -2,7 +2,7 @@
 ARG JDK17_VERSION=17.0.21.1_2-jdk
 
 FROM eclipse-temurin:$JDK17_VERSION AS jdk17-full
-FROM eclipse-temurin:21.0.13_9-jdk AS jdk21-full
+FROM eclipse-temurin:21-ubi10-minimal AS jdk21-full
 FROM bats/bats:1.14.0 AS bats-cli
 FROM eclipse-temurin:25.0.5.1_2-jdk AS jdk25-full
 FROM ghcr.io/helmfile/helmfile:v1.9.0 AS helmfile
