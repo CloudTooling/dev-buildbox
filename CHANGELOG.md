@@ -1,4 +1,55 @@
 
+## [1.14.1](https://github.com/ContinuousSecurityTooling/keycloak-auditor/compare/v1.14.0...v1.14.1) (2026-12-17)
+
+### Dependency Updates
+
+* **deps:** Update dependency kubernetes/kubernetes to v1.37.4 ([1c37ed6](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/1c37ed6082eef84fcf8ffde4bb584285b1f8515f))
+
+* **deps:** Update m13t/glab-docs docker tag to v1.2.1 ([0b211ae](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/0b211aed2a9a6148330c1f4673cfd76871387fcd))
+
+* **deps:** Update cloudtooling/dev-buildbox-base docker tag to v0.2.0 ([d420acb](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/d420acbed2681993c17a8101a61791a35c308238))
+
+* **deps:** Update dependency koalaman/shellcheck to v0.12.0 ([7a3f045](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/7a3f04587cf357525461f4bd8b0c19a4d0fdd370))
+
+* **deps:** Update ghcr.io/helmfile/helmfile docker tag to v1.8.7 ([57f800f](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/57f800f191eeb3325b7f99d8d250f64c4b68d2b9))
+
+* **deps:** Update dependency org.apache.maven:apache-maven to v3.10.3 ([c9440d9](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/c9440d981f41128f12062dc2458168e9a8f47e46))
+
+* **deps:** Update dependency nvm-sh/nvm to v0.42.0 ([7d2fa74](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/7d2fa748b27d8d907feeb5824623e3f611c64912))
+
+* **deps:** Update ghcr.io/helmfile/helmfile docker tag to v1.9.0 ([da6b7db](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/da6b7dbd63c3938a7b891d4d39e7fc9c411115cb))
+
+* **deps:** Update jnorwood/helm-docs docker tag to v1.15.1 ([29d8df9](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/29d8df990e422fcaa4c9f58782aa886e423b6d7b))
+
+* **deps:** Update gitlab/glab docker tag to v1.138.0 ([60a7086](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/60a7086ca43cb75e9dca081396d79f7e505c99c7))
+
+* **deps:** Update gitlab/glab docker tag to v1.139.0 ([dd86e54](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/dd86e54468c3d39bdf0322a7dbf3568b0d39aef6))
+
+* **deps:** Update gitlab/glab docker tag to v1.140.0 ([bdd4dcc](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/bdd4dcc460c90b8742cc57729c08f5d0e8750dd2))
+
+* **deps:** Roll back eclipse-temurin docker tag to v21-ubi10-minimal ([498a02f](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/498a02f9d8a5c03ecbfae766c9f025058573351b))
+
+* **deps:** Update eclipse-temurin docker tag to v25 ([53e33d4](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/53e33d42e877a102ce4f96f2a00f772a81021f3a))
+
+* **deps:** Update cloudtooling/dev-buildbox-base docker tag to v0.2.1 ([5b2cfb4](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/5b2cfb49803d70c82e4d38d48e6afee368815f00))
+
+* **deps:** Update node.js to v26.15.0 ([a896576](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/a896576bbedca6f2a9ff3ca8818152ee02386a58))
+
+* **deps:** Update dependency kubernetes/kubernetes to v1.38.0 ([a7e4571](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/a7e4571752b170330ca80d4712bac65b9e3e2bed))
+
+* **deps:** Update jnorwood/helm-docs docker tag to v1.16.0 ([6752c74](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/6752c746a01a7af5b8b36f72e11ba2f5a3dc61de))
+
+* **deps:** Update dependency org.owasp:dependency-check-maven to v13.1.0 ([0ca6cef](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/0ca6cefe95204eee24e745fcfdf06531661b6351))
+
+
+
+### Refactoring
+
+* Reduce image size ([95e8deb](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/95e8debdc79f9b021c575a9a53a3a9341702591f))
+
+
+
+
 ## [1.14.0](https://github.com/ContinuousSecurityTooling/keycloak-auditor/compare/v1.13.2...v1.14.0) (2026-12-12)
 
 ### Documentation
