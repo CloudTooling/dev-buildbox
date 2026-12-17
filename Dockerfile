@@ -81,12 +81,12 @@ RUN apt-get update -y &&\
   apt-get upgrade -y &&\
   apt-get install -y wget zip ruby git git-secret gnupg dos2unix curl pandoc && gem install --no-document bundler-audit &&\
   # Maven (not from apt, which would pull in an additional JRE)
-  curl -sL "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.tar.gz" | tar -xz -C /opt && mv "/opt/apache-maven-${MAVEN_VERSION}" "${MAVEN_HOME}" && ln -s "${MAVEN_HOME}/bin/mvn" /usr/local/bin/mvn &&\
+  curl -fsSL --retry 5 --retry-all-errors "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.tar.gz" | tar -xz -C /opt && mv "/opt/apache-maven-${MAVEN_VERSION}" "${MAVEN_HOME}" && ln -s "${MAVEN_HOME}/bin/mvn" /usr/local/bin/mvn &&\
   # Install Go Containerregistry Tool, e.g. cran
-  curl -sL "https://github.com/google/go-containerregistry/releases/download/v${GCR_TOOLS_VERSION}/go-containerregistry_Linux_x86_64.tar.gz" > go-containerregistry.tar.gz &&\
+  curl -fsSL --retry 5 --retry-all-errors "https://github.com/google/go-containerregistry/releases/download/v${GCR_TOOLS_VERSION}/go-containerregistry_Linux_x86_64.tar.gz" > go-containerregistry.tar.gz &&\
   tar -zxvf go-containerregistry.tar.gz -C /usr/local/bin/ crane && chmod +x /usr/local/bin/crane && rm go-containerregistry.tar.gz &&\
   # kubectl
-  curl -LO "https://dl.k8s.io/release/v${KUBECTL_VERSION}/bin/linux/amd64/kubectl" && mv kubectl /usr/local/bin/kubectl && chmod +x /usr/local/bin/kubectl &&\
+  curl -fsSL --retry 5 --retry-all-errors -O "https://dl.k8s.io/release/v${KUBECTL_VERSION}/bin/linux/amd64/kubectl" && mv kubectl /usr/local/bin/kubectl && chmod +x /usr/local/bin/kubectl &&\
   # helm
   curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash &&\
   helm plugin install https://github.com/databus23/helm-diff --verify=false &&\
@@ -99,7 +99,7 @@ RUN apt-get update -y &&\
   # Ansible documentation tooling
   python3 -m pip install --no-cache-dir ansible-docsmith ansible-argument-spec-generator &&\
   # git cliff for changelog generation
-  curl -LO "https://github.com/orhun/git-cliff/releases/download/v${GIT_CLIFF_VERSION}/git-cliff-${GIT_CLIFF_VERSION}-x86_64-unknown-linux-gnu.tar.gz" &&\
+  curl -fsSL --retry 5 --retry-all-errors -O "https://github.com/orhun/git-cliff/releases/download/v${GIT_CLIFF_VERSION}/git-cliff-${GIT_CLIFF_VERSION}-x86_64-unknown-linux-gnu.tar.gz" &&\
   tar -zxvf "git-cliff-${GIT_CLIFF_VERSION}-x86_64-unknown-linux-gnu.tar.gz" -C /usr/local/bin/ --strip-components=1 "git-cliff-${GIT_CLIFF_VERSION}/git-cliff" &&\
   rm "git-cliff-${GIT_CLIFF_VERSION}-x86_64-unknown-linux-gnu.tar.gz" &&\
   # clean up to slim image
