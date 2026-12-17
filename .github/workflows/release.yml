@@ -37,4 +37,8 @@ jobs:
       custom_version: ${{ inputs.custom_version || '' }}
       dockerhub: true
       draft_release: ${{ github.event_name != 'schedule' }}
-    secrets: inherit
+    # The template lives in another org (m13tLabs), where `secrets: inherit`
+    # doesn't apply, so pass the secrets explicitly.
+    secrets:
+      CI_PRIVATE_KEY: ${{ secrets.CI_PRIVATE_KEY }}
+      DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}
