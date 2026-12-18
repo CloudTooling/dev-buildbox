@@ -55,7 +55,7 @@ ARG GCR_TOOLS_VERSION="0.22.1"
 ARG KUBECTL_VERSION="1.38.0"
 
 # renovate: datasource=docker depName=node
-ARG NODE_MAJOR_VERSION="26.15.0"
+ARG NODE_MAJOR_VERSION="26.15.1"
 
 # renovate: datasource=github-tags depName=nvm-sh/nvm
 ARG NVM_VERSION="0.42.0"
