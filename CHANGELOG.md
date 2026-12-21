@@ -1,4 +1,15 @@
 
+## [1.14.2](https://github.com/ContinuousSecurityTooling/keycloak-auditor/compare/v1.14.1...v1.14.2) (2026-12-21)
+
+### Dependency Updates
+
+* **deps:** Update node.js to v26.15.1 ([e5a901f](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/e5a901f725c6a6da71a2c5a5d5f9af590e082555))
+
+* **deps:** Update jnorwood/helm-docs docker tag to v1.16.1 ([5cfe8b3](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/5cfe8b3ee5ab0dc449dc6d2fa80da32756b05a5b))
+
+
+
+
 ## [1.14.1](https://github.com/ContinuousSecurityTooling/keycloak-auditor/compare/v1.14.0...v1.14.1) (2026-12-17)
 
 ### Dependency Updates
