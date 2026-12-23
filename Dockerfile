@@ -6,7 +6,7 @@ FROM eclipse-temurin:25-ubi10-minimal AS jdk21-full
 FROM bats/bats:1.14.0 AS bats-cli
 FROM eclipse-temurin:25.0.5.1_2-jdk AS jdk25-full
 FROM ghcr.io/helmfile/helmfile:v1.9.0 AS helmfile
-FROM gitlab/glab:v1.140.0 AS glab-cli
+FROM gitlab/glab:v1.141.0 AS glab-cli
 FROM m13t/glab-docs:1.2.1 AS glab-docs
 FROM jnorwood/helm-docs:v1.16.1 AS helm-docs
 
