@@ -24,7 +24,7 @@ Tools installed:
 
 ```yaml
 default:
-  image: cloudtooling/dev-buildbox:1.0.0
+  image: cloudtooling/dev-buildbox:1.14.2
 ```
 
 ### Switching the JDK version
@@ -42,7 +42,7 @@ To switch, point `JAVA_HOME` at the wanted JDK. Also put its `bin` directory fir
 
 ```yaml
 build-java21:
-  image: cloudtooling/dev-buildbox:1.0.0
+  image: cloudtooling/dev-buildbox:1.14.2
   variables:
     JAVA_HOME: /opt/java/openjdk21
   script:
@@ -54,7 +54,7 @@ build-java21:
 Locally with Docker:
 
 ```bash
-docker run --rm -e JAVA_HOME=/opt/java/openjdk25 cloudtooling/dev-buildbox:1.0.0 \
+docker run --rm -e JAVA_HOME=/opt/java/openjdk25 cloudtooling/dev-buildbox:1.14.2 \
   bash -c 'export PATH="$JAVA_HOME/bin:$PATH"; java -version'
 ```
 
@@ -64,7 +64,7 @@ NodeJS is installed with [nvm](https://github.com/nvm-sh/nvm) and one default ve
 
 ```yaml
 build-node22:
-  image: cloudtooling/dev-buildbox:1.0.0
+  image: cloudtooling/dev-buildbox:1.14.2
   script:
     - . "$HOME/.nvm/nvm.sh"
     - nvm install 22
@@ -78,7 +78,7 @@ To pick the version from a variable, for example per matrix entry, use `nvm inst
 
 ```yaml
 test:
-  image: cloudtooling/dev-buildbox:1.0.0
+  image: cloudtooling/dev-buildbox:1.14.2
   parallel:
     matrix:
       - JAVA_VERSION: ["17", "21", "25"]

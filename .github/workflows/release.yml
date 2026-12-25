@@ -36,6 +36,10 @@ jobs:
       release_type: ${{ inputs.release_type || 'patch' }}
       custom_version: ${{ inputs.custom_version || '' }}
       dockerhub: true
+      # Pin the image tags in the README to the version being released.
+      bump_command: |
+        sed -i -E "s#(cloudtooling/dev-buildbox:)[0-9]+\.[0-9]+\.[0-9]+#\1${RELEASE_VERSION}#g" README.md
+        grep -qF "cloudtooling/dev-buildbox:${RELEASE_VERSION}" README.md
       draft_release: ${{ github.event_name != 'schedule' }}
     # The template lives in another org (m13tLabs), where `secrets: inherit`
     # doesn't apply, so pass the secrets explicitly.
