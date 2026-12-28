@@ -1,4 +1,15 @@
 
+## [1.14.3](https://github.com/ContinuousSecurityTooling/keycloak-auditor/compare/v1.14.2...v1.14.3) (2026-12-28)
+
+### Dependency Updates
+
+* **deps:** Update gitlab/glab docker tag to v1.141.0 ([efd9c57](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/efd9c57d65443a8277cb78a84e260fae901d09c9))
+
+* **deps:** Update cloudtooling/dev-buildbox-base docker tag to v0.2.2 ([1248066](https://github.com/ContinuousSecurityTooling/keycloak-auditor/commit/1248066e92ef2f313889dd90ff8280c56e26910a))
+
+
+
+
 ## [1.14.2](https://github.com/ContinuousSecurityTooling/keycloak-auditor/compare/v1.14.1...v1.14.2) (2026-12-21)
 
 ### Dependency Updates
